@@ -18,7 +18,9 @@ jobs:
   plan:
     name: Terraform plan
     # Fork PRs get no OIDC token, so skip them instead of failing
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    if:
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     permissions:
       contents: read
