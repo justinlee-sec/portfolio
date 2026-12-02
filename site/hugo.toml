@@ -1,3 +1,34 @@
-baseURL = 'https://example.org/'
-locale = 'en-us'
-title = 'My New Hugo Project'
+baseURL = "https://justinleenelson.tech/"
+languageCode = "en-us"
+title = "Justin-Lee Nelson"
+theme = "terminal"
+
+[params]
+  # Accent colour. Check the theme README for the options it supports
+  themeColor = "orange"
+  showMenuItems = 3
+
+[languages]
+  [languages.en]
+    languageName = "English"
+    title = "Justin-Lee Nelson"
+
+    [languages.en.params]
+      subtitle = "Cloud and DevOps engineer"
+      owner = "Justin-Lee Nelson"
+      keywords = "devops, cloud, aws, terraform"
+      copyright = "Justin-Lee Nelson"
+
+      [languages.en.params.logo]
+        logoText = "justin@portfolio"
+        logoHomeLink = "/"
+
+    [[languages.en.menu.main]]
+      identifier = "projects"
+      name = "Projects"
+      url = "/projects/"
+
+    [[languages.en.menu.main]]
+      identifier = "about"
+      name = "About"
+      url = "/about/"
