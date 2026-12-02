@@ -10,12 +10,6 @@ variable "domain_name" {
   default     = "justinleenelson.tech"
 }
 
-variable "github_repo" {
-  type        = string
-  description = "GitHub repository allowed to assume the CI roles, as owner/name"
-  default     = "justinlee-sec/portfolio"
-}
-
 variable "github_subject_repo" {
   type        = string
   description = "Repository as it appears in the GitHub OIDC subject claim"

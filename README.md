@@ -1,4 +1,7 @@
 ![Terraform validate](https://github.com/justinlee-sec/portfolio/actions/workflows/terraform-validate.yml/badge.svg)
+![Terraform plan](https://github.com/justinlee-sec/portfolio/actions/workflows/terraform-plan.yml/badge.svg)
+![Secret scan](https://github.com/justinlee-sec/portfolio/actions/workflows/secret-scan.yml/badge.svg)
+![Deploy site](https://github.com/justinlee-sec/portfolio/actions/workflows/deploy-site.yml/badge.svg)
 
 # Portfolio: Cloud and DevOps
 
@@ -7,7 +10,7 @@ provisioned entirely with Terraform, and deployed through GitHub Actions.
 
 **Live site:** [Portfolio](https://justinleenelson.tech)
 
-> Status: 🚧 Under construction. 
+> Status: 🚧 In progress. Infrastructure and CI/CD are live (v0.2.0)
 
 ## Goals
 
@@ -18,7 +21,7 @@ provisioned entirely with Terraform, and deployed through GitHub Actions.
 - Showcase projects grouped by type (Python, IaC, CI/CD, security)
 - Showcase badges earned through various platforms (TryHackMe, Credly, AWS, Azure)
 
-## Planned architecture
+## Architecture
 
 | Layer      | Choice                                   |
 |------------|------------------------------------------|
@@ -30,11 +33,29 @@ provisioned entirely with Terraform, and deployed through GitHub Actions.
 | Site       | Hugo with a terminal-style theme         |
 | Extras     | CloudWatch alarms, serverless visitor counter |
 
+## CI/CD pipeline
+
+```mermaid
+flowchart LR
+  dev[Developer] -->|push branch| pr[Pull request]
+  pr --> validate[Terraform fmt and validate]
+  pr --> plan[Terraform plan<br/>read-only OIDC role]
+  pr --> scan[Gitleaks secret scan]
+  validate & plan & scan -->|all green| merge[Merge to main]
+  merge --> deploy[Deploy workflow<br/>deploy OIDC role]
+  deploy -->|s3 sync| s3[(S3 bucket)]
+  deploy -->|invalidate| cf[CloudFront]
+  cf --> s3
+  user[Visitor] --> r53[Route 53] --> cf
+```
+
+Infrastructure changes are applied manually after review. CI plans but never applies.
+
 ## Roadmap
 
 - [x] Phase 0: Repo foundation
 - [x] Phase 1: Infrastructure skeleton
-- [ ] Phase 2: CI/CD
+- [x] Phase 2: CI/CD
 - [ ] Phase 3: Site
 - [ ] Phase 4: Trackers
 - [ ] Phase 5: Hardening
