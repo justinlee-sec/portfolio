@@ -27,6 +27,11 @@ resource "aws_cloudfront_distribution" "site" {
 
     # AWS managed policy: CachingOptimized
     cache_policy_id = "658327ea-f89d-4fab-a63d-7e88639e58f6"
+
+    function_association {
+      event_type   = "viewer-request"
+      function_arn = aws_cloudfront_function.rewrite_index.arn
+    }
   }
 
   # A private bucket returns 403 for missing objects, so map it to a 404 page
