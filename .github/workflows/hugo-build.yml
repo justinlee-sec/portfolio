@@ -1,0 +1,40 @@
+name: Hugo build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  HUGO_VERSION: "0.171.2"
+
+jobs:
+  build:
+    name: Hugo build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository (with theme submodule)
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Set up Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: ${{ env.HUGO_VERSION }}
+          extended: true
+
+      - name: Build site
+        working-directory: site
+        run: hugo --minify --gc
+
+      - name: Check expected output exists
+        working-directory: site
+        run: |
+          test -f public/index.html
+          test -f public/404.html
+          test -f public/projects/index.html
+          test -f public/about/index.html
