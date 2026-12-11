@@ -71,6 +71,14 @@ site/                Hugo site
 docs/                Architecture notes and decision records
 ```
 
+## Getting started
+
+```bash
+git clone --recurse-submodules https://github.com/justinlee-sec/portfolio.git
+# if already cloned:
+git submodule update --init
+```
+
 ## Contributing and conventions
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for commit and branching conventions.
