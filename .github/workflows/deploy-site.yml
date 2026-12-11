@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - "site-placeholder/**"
+      - "site/**"
+      - ".gitmodules"
       - ".github/workflows/deploy-site.yml"
   workflow_dispatch:
 
@@ -17,36 +18,50 @@ concurrency:
 
 env:
   AWS_REGION: eu-west-1
-  SITE_DIR: site-placeholder
+  HUGO_VERSION: "0.171.2"
+  SITE_DIR: site/public
 
 jobs:
   deploy:
-    name: Sync to S3 and invalidate CloudFront
+    name: Build, sync to S3, invalidate CloudFront
     runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v7
+      - name: Check out repository (with theme submodule)
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Set up Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: ${{ env.HUGO_VERSION }}
+          extended: true
+
+      - name: Build site
+        working-directory: site
+        run: hugo --minify --gc
 
       - name: Configure AWS credentials (deploy role)
-        uses: aws-actions/configure-aws-credentials@v5
+        uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
           mask-aws-account-id: true
 
-      - name: Sync non-HTML files (long cache)
+      - name: Sync non-HTML files
         run: |
           aws s3 sync "$SITE_DIR" "s3://${{ vars.SITE_BUCKET }}" \
             --delete \
             --exclude "*.html" \
-            --cache-control "public,max-age=31536000,immutable"
+            --cache-control "public,max-age=3600"
 
       - name: Sync HTML files (revalidate on every load)
         run: |
           aws s3 sync "$SITE_DIR" "s3://${{ vars.SITE_BUCKET }}" \
+            --delete \
             --exclude "*" --include "*.html" \
             --cache-control "no-cache" \
             --content-type "text/html; charset=utf-8"
