@@ -16,9 +16,9 @@ terraform.rc
 # NOTE: .terraform.lock.hcl is intentionally NOT ignored. Commit it.
 
 # --- Hugo ---
-site/public/
-site/resources/_gen/
-site/.hugo_build.lock
+public/
+resources/_gen/
+.hugo_build.lock
 
 # --- Secrets and credentials ---
 .env

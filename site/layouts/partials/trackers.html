@@ -1,0 +1,46 @@
+{{ $gh := hugo.Data.github_activity }}
+{{ $thm := hugo.Data.tryhackme }}
+
+<div class="trackers">
+  <section class="tracker" id="github-activity">
+    <h2>$ git log --recent</h2>
+    {{ with $gh }}
+      {{ if .events }}
+        <ul class="tracker-list">
+          {{ range .events }}
+            <li>
+              <span class="tracker-date">{{ .date }}</span>
+              <a href="{{ .url }}">{{ .repo }}</a>
+              <span class="tracker-summary">{{ .summary }}</span>
+            </li>
+          {{ end }}
+        </ul>
+        <p class="tracker-meta">last sync: {{ .updated }}</p>
+      {{ else }}
+        <p class="tracker-meta">awaiting first sync.</p>
+      {{ end }}
+    {{ else }}
+      <p class="tracker-meta">awaiting first sync.</p>
+    {{ end }}
+  </section>
+
+  <section class="tracker" id="tryhackme">
+    <h2>$ thm --status</h2>
+    {{ with $thm }}
+      {{ if .badge_url }}
+        <a href="{{ .profile_url }}"><img src="{{ .badge_url }}" alt="TryHackMe profile badge" loading="lazy"></a>
+      {{ else if .stats }}
+        <ul class="tracker-list">
+          {{ range $label, $value := .stats }}
+            <li><span class="tracker-date">{{ $label }}</span> {{ $value }}</li>
+          {{ end }}
+        </ul>
+        {{ if .profile_url }}<p class="tracker-meta"><a href="{{ .profile_url }}">profile</a></p>{{ end }}
+      {{ else }}
+        <p class="tracker-meta">awaiting first sync.</p>
+      {{ end }}
+    {{ else }}
+      <p class="tracker-meta">awaiting first sync.</p>
+    {{ end }}
+  </section>
+</div>

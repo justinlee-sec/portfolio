@@ -1,0 +1,39 @@
+.trackers {
+  display: grid;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+@media (min-width: 800px) {
+  .trackers { grid-template-columns: 1fr 1fr; }
+}
+
+.tracker h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+}
+
+.tracker-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tracker-list li {
+  margin-bottom: 0.4rem;
+}
+
+.tracker-date {
+  opacity: 0.6;
+  margin-right: 0.5rem;
+}
+
+.tracker-meta {
+  opacity: 0.6;
+  font-size: 0.85rem;
+}
+
+.tracker img {
+  max-width: 100%;
+  height: auto;
+}
