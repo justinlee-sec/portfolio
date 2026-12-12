@@ -2,6 +2,7 @@
 ![Terraform plan](https://github.com/justinlee-sec/portfolio/actions/workflows/terraform-plan.yml/badge.svg)
 ![Secret scan](https://github.com/justinlee-sec/portfolio/actions/workflows/secret-scan.yml/badge.svg)
 ![Deploy site](https://github.com/justinlee-sec/portfolio/actions/workflows/deploy-site.yml/badge.svg)
+![Hugo build](https://github.com/justinlee-sec/portfolio/actions/workflows/hugo-build.yml/badge.svg)
 
 # Portfolio: Cloud and DevOps
 
