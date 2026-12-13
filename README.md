@@ -80,6 +80,19 @@ git clone --recurse-submodules https://github.com/justinlee-sec/portfolio.git
 git submodule update --init
 ```
 
+## Adding a project
+
+Projects live in one file: `site/data/projects.yaml`. Add an entry under the
+right type, commit it, and merge. The deploy pipeline publishes it.
+
+```yaml
+- title: Project name
+  description: One or two sentences.
+  repo: https://github.com/<user>/<repo>
+  tech: [Terraform, AWS]
+  status: live
+```
+
 ## Contributing and conventions
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for commit and branching conventions.

@@ -37,3 +37,46 @@
   max-width: 100%;
   height: auto;
 }
+
+.project-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.project-group {
+  margin-bottom: 2.5rem;
+}
+
+.project-group h2::before {
+  content: "# ";
+  opacity: 0.6;
+}
+
+.project-group-desc {
+  opacity: 0.7;
+  margin-top: 0;
+}
+
+.project {
+  margin: 1.25rem 0;
+  padding-left: 1rem;
+  border-left: 2px solid currentColor;
+}
+
+.project h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.project-status {
+  opacity: 0.6;
+  font-size: 0.8rem;
+  margin-left: 0.4rem;
+}
+
+.project-tech {
+  opacity: 0.6;
+  font-size: 0.85rem;
+}

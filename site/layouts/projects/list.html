@@ -1,0 +1,51 @@
+{{ define "main" }}
+  <h1 class="post-title">{{ .Title }}</h1>
+
+  {{ if .Content }}
+    <div class="index-content">
+      {{ .Content }}
+    </div>
+  {{ end }}
+
+  {{ $groups := hugo.Data.projects }}
+
+  {{ with $groups }}
+    <nav class="project-nav">
+      {{ range $g := . }}
+        {{ if $g.projects }}
+          <a href="#{{ $g.slug }}">{{ $g.type }}</a>
+        {{ end }}
+      {{ end }}
+    </nav>
+
+    {{ range $g := . }}
+      {{ if $g.projects }}
+        <section class="project-group" id="{{ $g.slug }}">
+          <h2>{{ $g.type }}</h2>
+          {{ with $g.description }}
+            <p class="project-group-desc">{{ . }}</p>
+          {{ end }}
+
+          {{ range $g.projects }}
+            <article class="project">
+              <h3>
+                {{ if .repo }}
+                  <a href="{{ .repo }}">{{ .title }}</a>
+                {{ else }}
+                  {{ .title }}
+                {{ end }}
+                {{ with .status }}<span class="project-status">[{{ . }}]</span>{{ end }}
+              </h3>
+              {{ with .description }}<p>{{ . }}</p>{{ end }}
+              {{ with .tech }}
+                <p class="project-tech">{{ delimit . " · " }}</p>
+              {{ end }}
+            </article>
+          {{ end }}
+        </section>
+      {{ end }}
+    {{ end }}
+  {{ else }}
+    <p class="project-group-desc">No projects listed yet.</p>
+  {{ end }}
+{{ end }}
